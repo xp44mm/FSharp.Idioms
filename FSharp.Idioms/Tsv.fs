@@ -16,7 +16,7 @@ let parseTsv path =
 /// get cells
 let parseText (text: string) =
     let text = text.TrimEnd() // Regex.Replace(text, @"\r\n|\r|\n$", "")
-    let lines = Line.splitToLines text // Regex.Split(text, @"\r\n|\r|\n")
+    let lines = Line.splitLines text // Regex.Split(text, @"\r\n|\r|\n")
     lines |> Array.map lineToCell
 
 /// 合成tsv格式的文本

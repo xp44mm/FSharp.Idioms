@@ -5,14 +5,25 @@ open ActivePatterns
 
 let indent space (code: string) = String.replicate space " " + code
 
-let splitToLines (text: string) =
-    text.Split([| "\r\n"; "\r"; "\n" |], StringSplitOptions.None)
+//let splitToLines (text: string) =
+//    text.Split([| "\r\n"; "\r"; "\n" |], StringSplitOptions.None)
+
+let splitLines (text: string) : string[] =
+    if String.IsNullOrEmpty text then
+        [||]
+    else
+        let parts = text.Split([| "\r\n"; "\n"; "\r" |], StringSplitOptions.None)
+
+        if (text.EndsWith "\n" || text.EndsWith "\r") && parts.[parts.Length - 1] = "" then
+            parts.[0 .. parts.Length - 2]
+        else
+            parts
 
 /// 各行同时缩进
 /// spaces: 行首将要新增的空格个数
 let indentMultiline (spaces: int) (codeBlock: string) =
     codeBlock
-    |> splitToLines
+    |> splitLines
     |> Seq.map(indent spaces)
 
 /// 缩进输入块的每一行，并合并为一个字符串
@@ -26,26 +37,6 @@ let startSpaces (lines: string seq) =
     lines
     |> Seq.map(fun line -> line |> Seq.takeWhile((=) ' ') |> Seq.length)
     |> Seq.min
-
-/// 行位置，行，数量包括结尾的\n，行的内容。
-[<Obsolete("splitToLines text")>]
-let splitLines (text: string) =
-    // pos: 行首的位置
-    let rec loop pos (inp: string) =
-        seq {
-            match inp with
-            | "" -> ()
-            | Rgx @"^.*(\r?\n|\r)" m ->
-                // line: 行的内容
-                let line = m.Value
-                let rest = inp.Substring(line.Length)
-                yield pos, line
-                yield! loop (pos + line.Length) rest
-
-            | _ -> yield pos, inp //inp剩下最后一行了
-
-        }
-    loop 0 text
 
 ///绝对位置计算行列索引值 coordinate
 let rowColumn (lines: seq<int * string>) (pos: int) =

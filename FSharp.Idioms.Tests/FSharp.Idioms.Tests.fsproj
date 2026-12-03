@@ -23,6 +23,8 @@
         <Compile Include="ActivePatternsTest.fs" />
         <Compile Include="ComparisonActivePatternsTest.fs" />
         <Compile Include="LineTest.fs" />
+        <Compile Include="Utf8bomTest.fs" />
+        <Compile Include="FileTest.fs" />
         <Compile Include="HexadecimalTest.fs" />
         <Compile Include="DecimalTest.fs" />
         <Compile Include="Int64Test.fs" />

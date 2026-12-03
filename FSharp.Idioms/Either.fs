@@ -1,15 +1,15 @@
-namespace FSharp.Idioms
+ï»¿namespace FSharp.Idioms
 
-/// º¯ÊıÊ½±à³ÌÖĞµÄ±ê×¼Ä£Ê½
+/// å‡½æ•°å¼ç¼–ç¨‹ä¸­çš„æ ‡å‡†æ¨¡å¼
 type Either<'Left, 'Right> =
     | Left of 'Left
     | Right of 'Right
 
-/// µ¥²ÎÊı°æ±¾£¬×óÓÒÀàĞÍÏàÍ¬
+/// å•å‚æ•°ç‰ˆæœ¬ï¼Œå·¦å³ç±»å‹ç›¸åŒ
 type Either<'T> = Either<'T, 'T>
 
 module Either =
-    /// »ñÈ¡Öµ
+    /// è·å–å€¼
     let value (e: Either<'T>) =
         match e with
         | Left v -> v

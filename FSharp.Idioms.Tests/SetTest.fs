@@ -1,4 +1,4 @@
-namespace FSharp.Idioms
+ï»¿namespace FSharp.Idioms
 
 open Xunit
 
@@ -43,7 +43,7 @@ type SetTest(output : ITestOutputHelper) =
 
     [<Fact>]
     member this.``Pair Set toMap``() =
-        // ÊäÈëÌØµã£¬¼üÓĞÖØ¸´£¬µ«pair±¾Éí²»ÖØ¸´¡£
+        // è¾“å…¥ç‰¹ç‚¹ï¼Œé”®æœ‰é‡å¤ï¼Œä½†pairæœ¬èº«ä¸é‡å¤ã€‚
         let pairs = 
             set [
                 1,1
@@ -91,7 +91,7 @@ type SetTest(output : ITestOutputHelper) =
 
     [<Fact>]
     member this.``Triple Set toJaggedMap``() =
-        // ÓĞÖØ¸´¼ü
+        // æœ‰é‡å¤é”®
         let triples = 
             set [
                 (1,1,1)

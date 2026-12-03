@@ -4,7 +4,7 @@
         <NuGetAudit>false</NuGetAudit>
         <TargetFramework>netstandard2.0</TargetFramework>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
-        <Description>A functional library for F#.</Description>
+        <Description>Idiomatic building blocks for F#: collection and sequence helpers, string and text utilities, file encoding detection (UTF-8/UTF-16/UTF-32/GBK), an immutable order-preserving JSON model with reflection-based (de)serialization, F# literal printing, and small graph algorithms.</Description>
         <Authors>xp44m</Authors>
         <Company>34696643@qq.com</Company>
         <Copyright>xp44mm</Copyright>
@@ -13,97 +13,170 @@
         <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
         <AssemblyVersion></AssemblyVersion>
         <FileVersion></FileVersion>
-        <Version>1.5.19</Version>
-        <PackageReleaseNotes>update nuget</PackageReleaseNotes>
+        <Version>1.6.0</Version>
+        <PackageReleaseNotes>Added .fsi signature files for every module: the public API is now an explicit, compiler-checked contract with Chinese XML documentation. Packaging now includes FSharp.Idioms.xml. Readme rewritten as a category-level overview. Fixed hasBom to detect files shorter than 3 bytes. All sources normalized to UTF-8 with BOM. Removed four files that contained only comments.</PackageReleaseNotes>
         <PackageProjectUrl>https://github.com/xp44mm/FSharp.Idioms</PackageProjectUrl>
-        <PackageTags>fsharp;lib</PackageTags>
+        <PackageTags>fsharp;functional;collections;json;reflection;encoding;graph</PackageTags>
         <PackageReadmeFile>readme.md</PackageReadmeFile>
     </PropertyGroup>
 
     <ItemGroup>
+        <Compile Include="Either.fsi" />
         <Compile Include="Either.fs" />
+        <Compile Include="PointFree.fsi" />
         <Compile Include="PointFree.fs" />
+        <Compile Include="Memoization.fsi" />
         <Compile Include="Memoization.fs" />
+        <Compile Include="Pair.fsi" />
         <Compile Include="Pair.fs" />
+        <Compile Include="Triple.fsi" />
         <Compile Include="Triple.fs" />
+        <Compile Include="List.fsi" />
         <Compile Include="List.fs" />
+        <Compile Include="Array.fsi" />
         <Compile Include="Array.fs" />
+        <Compile Include="Set.fsi" />
         <Compile Include="Set.fs" />
+        <Compile Include="Map.fsi" />
         <Compile Include="Map.fs" />
+        <Compile Include="Char.fsi" />
         <Compile Include="Char.fs" />
-        <Compile Include="String.fs" />
-        <Compile Include="Graph.fs" />
-        <Compile Include="Eulerian.fs" />
+        <Compile Include="Utf8bom.fsi" />
+        <Compile Include="Utf8bom.fs" />
+        <Compile Include="RegularExpressions.fsi" />
         <Compile Include="RegularExpressions.fs" />
-        <Compile Include="OrdinalIgnoreCase.fs" />
+        <Compile Include="String.fsi" />
+        <Compile Include="String.fs" />
+        <Compile Include="ActivePatterns.fsi" />
         <Compile Include="ActivePatterns.fs" />
-        <Compile Include="Hexadecimal.fs" />
-        <Compile Include="Byte.fs" />
-        <Compile Include="Decimal.fs" />
-        <Compile Include="UInt64.fs" />
-        <Compile Include="Int64.fs" />
+        <Compile Include="Line.fsi" />
         <Compile Include="Line.fs" />
+        <Compile Include="File.fsi" />
+        <Compile Include="File.fs" />
+        <Compile Include="Graph.fsi" />
+        <Compile Include="Graph.fs" />
+        <Compile Include="Eulerian.fsi" />
+        <Compile Include="Eulerian.fs" />
+        <Compile Include="OrdinalIgnoreCase.fsi" />
+        <Compile Include="OrdinalIgnoreCase.fs" />
+        <Compile Include="Hexadecimal.fsi" />
+        <Compile Include="Hexadecimal.fs" />
+        <Compile Include="Byte.fsi" />
+        <Compile Include="Byte.fs" />
+        <Compile Include="Decimal.fsi" />
+        <Compile Include="Decimal.fs" />
+        <Compile Include="UInt64.fsi" />
+        <Compile Include="UInt64.fs" />
+        <Compile Include="Int64.fsi" />
+        <Compile Include="Int64.fs" />
+        <Compile Include="Tsv.fsi" />
         <Compile Include="Tsv.fs" />
+        <Compile Include="FSharpCodeUtils.fsi" />
         <Compile Include="FSharpCodeUtils.fs" />
+        <Compile Include="ComparisonActivePatterns.fsi" />
         <Compile Include="ComparisonActivePatterns.fs" />
+        <Compile Include="Seq.fsi" />
         <Compile Include="Seq.fs" />
 
+        <Compile Include="Iterator.fsi" />
         <Compile Include="Iterator.fs" />
 
+        <Compile Include="ArrayStack.fsi" />
         <Compile Include="ArrayStack.fs" />
 
+        <Compile Include="CircularBuffer.fsi" />
         <Compile Include="CircularBuffer.fs" />
 
+        <Compile Include="CircularBufferIterator.fsi" />
         <Compile Include="CircularBufferIterator.fs" />
 
+        <Compile Include="Reflection\FSharpModules.fsi" />
         <Compile Include="Reflection\FSharpModules.fs" />
 
+        <Compile Include="Reflection\IEnumerableType.fsi" />
         <Compile Include="Reflection\IEnumerableType.fs" />
 
+        <Compile Include="Reflection\HashSetType.fsi" />
         <Compile Include="Reflection\HashSetType.fs" />
 
+        <Compile Include="Reflection\SetType.fsi" />
         <Compile Include="Reflection\SetType.fs" />
 
+        <Compile Include="Reflection\ListType.fsi" />
         <Compile Include="Reflection\ListType.fs" />
 
+        <Compile Include="Reflection\IEnumeratorType.fsi" />
         <Compile Include="Reflection\IEnumeratorType.fs" />
 
+        <Compile Include="Reflection\IDictionaryType.fsi" />
         <Compile Include="Reflection\IDictionaryType.fs" />
 
+        <Compile Include="Reflection\KeyValuePairType.fsi" />
         <Compile Include="Reflection\KeyValuePairType.fs" />
 
+        <Compile Include="Reflection\ArrayType.fsi" />
         <Compile Include="Reflection\ArrayType.fs" />
 
+        <Compile Include="Reflection\OptionType.fsi" />
         <Compile Include="Reflection\OptionType.fs" />
 
+        <Compile Include="Reflection\EnumType.fsi" />
         <Compile Include="Reflection\EnumType.fs" />
+        <Compile Include="Reflection\MapType.fsi" />
         <Compile Include="Reflection\MapType.fs" />
+        <Compile Include="Reflection\UnionType.fsi" />
         <Compile Include="Reflection\UnionType.fs" />
+        <Compile Include="Reflection\ClassType.fsi" />
         <Compile Include="Reflection\ClassType.fs" />
+        <Compile Include="Literals\Paren.fsi" />
         <Compile Include="Literals\Paren.fs" />
+        <Compile Include="Literals\TypePrinters.fsi" />
         <Compile Include="Literals\TypePrinters.fs" />
+        <Compile Include="Literals\TypePrinterApp.fsi" />
         <Compile Include="Literals\TypePrinterApp.fs" />
+        <Compile Include="Literals\ValuePrinters.fsi" />
         <Compile Include="Literals\ValuePrinters.fs" />
+        <Compile Include="Literals\ValuePrinterApp.fsi" />
         <Compile Include="Literals\ValuePrinterApp.fs" />
+        <Compile Include="Zeros\TryZeros.fsi" />
         <Compile Include="Zeros\TryZeros.fs" />
+        <Compile Include="Zeros\ZeroUtils.fsi" />
         <Compile Include="Zeros\ZeroUtils.fs" />
+        <Compile Include="Literal.fsi" />
         <Compile Include="Literal.fs" />
+        <Compile Include="EqualityComparers\EqualityComparerUtils.fsi" />
         <Compile Include="EqualityComparers\EqualityComparerUtils.fs" />
+        <Compile Include="JsonString.fsi" />
         <Compile Include="JsonString.fs" />
+        <Compile Include="Jsons\Json.fsi" />
         <Compile Include="Jsons\Json.fs" />
+        <Compile Include="Jsons\JsonRender.fsi" />
         <Compile Include="Jsons\JsonRender.fs" />
+        <Compile Include="Jsons\JsonReaders.fsi" />
         <Compile Include="Jsons\JsonReaders.fs" />
+        <Compile Include="Jsons\JsonReaderApp.fsi" />
         <Compile Include="Jsons\JsonReaderApp.fs" />
+        <Compile Include="Jsons\JsonWriters.fsi" />
         <Compile Include="Jsons\JsonWriters.fs" />
+        <Compile Include="Jsons\JsonWriterApp.fsi" />
         <Compile Include="Jsons\JsonWriterApp.fs" />
+        <Compile Include="Jsons\JsonCapture.fsi" />
         <Compile Include="Jsons\JsonCapture.fs" />
+        <Compile Include="Jsons\JsonKeyIndex.fsi" />
         <Compile Include="Jsons\JsonKeyIndex.fs" />
+        <Compile Include="JsonNumber.fsi" />
         <Compile Include="JsonNumber.fs" />
+        <Compile Include="Json.fsi" />
         <Compile Include="Json.fs" />
+        <Compile Include="JsonPath.fsi" />
         <Compile Include="JsonPath.fs" />
+        <Compile Include="JsonNode.fsi" />
         <Compile Include="JsonNode.fs" />
+        <Compile Include="JsonElement.fsi" />
         <Compile Include="JsonElement.fs" />
+        <Compile Include="JsonDocument.fsi" />
         <Compile Include="JsonDocument.fs" />
+        <Compile Include="CompletionObserver.fsi" />
         <Compile Include="CompletionObserver.fs" />
 
 
@@ -114,13 +187,10 @@
             <Pack>True</Pack>
             <PackagePath>\</PackagePath>
         </None>
-        <Compile Include="BufferResizeArray.fs" />
-        <Compile Include="BufferIterator.fs" />
-        <Compile Include="BufferQueue.fs" />
-        <Compile Include="Queue.fs" />
     </ItemGroup>
 
     <ItemGroup>
+        <PackageReference Include="System.Text.Encoding.CodePages" Version="11.0.0" />
         <PackageReference Include="System.Text.Json" Version="11.0.0" />
     </ItemGroup>
 

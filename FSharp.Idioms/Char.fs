@@ -1,10 +1,10 @@
-module FSharp.Idioms.Char
+ï»¿module FSharp.Idioms.Char
 
-// ÅÐ¶Ïµ¥¸ö×Ö·ûÊÇ·ñÊÇºº×Ö
+// åˆ¤æ–­å•ä¸ªå­—ç¬¦æ˜¯å¦æ˜¯æ±‰å­—
 let isChineseChar (c: char) =
     let code = int c
-    let a = code >= 0x4E00 && code <= 0x9FFF // »ù±¾ºº×Ö·¶Î§£ºU+4E00 - U+9FFF
-    let b = code >= 0x3400 && code <= 0x4DBF // CJKÍ³Ò»±íÒâÎÄ×ÖÀ©Õ¹£ºU+3400 - U+4DBF
+    let a = code >= 0x4E00 && code <= 0x9FFF // åŸºæœ¬æ±‰å­—èŒƒå›´ï¼šU+4E00 - U+9FFF
+    let b = code >= 0x3400 && code <= 0x4DBF // CJKç»Ÿä¸€è¡¨æ„æ–‡å­—æ‰©å±•ï¼šU+3400 - U+4DBF
     a || b
 
 let tryPlusMinusRest (chars: char list) =

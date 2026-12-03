@@ -11,7 +11,7 @@ type LineTest(output: ITestOutputHelper) =
     [<Fact>]
     member this.``split lines``() =
         let x = "xyz\r\n\nabc"
-        let y = Line.splitToLines x |> Seq.toList
+        let y = Line.splitLines x |> Array.toList
         let e = [
             ("xyz"); 
             (""); 
